@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access - Paw Paradise</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome v6 CDN for icons (FIXED) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Custom font and base styling */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Slate-50 for a clean backdrop */
+        }
+        
+        /* Mobile menu slide-in animation */
+        #mobile-menu {
+            transition: transform 0.3s ease-out;
+            transform: translateY(-100%);
+        }
+        #mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        /* Modal visibility helper classes for transitions */
+        .modal-active {
+            opacity: 1;
+        }
+        .modal-inactive {
+            opacity: 0;
+        }
+        
+        /* Input focus styling based on branding colors */
+        .form-input:focus {
+            border-color: #f97316; /* accent-orange */
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.5); 
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'accent-orange': '#f97316', /* Bright Orange */
+                        'havana-blue': '#3A6D88', // Main header/footer color
+                        'havana-dark': '#1F3745', // Dark contrast for button text/borders
+                        'havana-light': '#9BB8C5', // Light blue accent
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-havana-blue shadow-xl sticky top-0 z-50 border-b border-havana-dark"> 
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            
+            <!-- Logo with fa-solid fa-paw icon -->
+            <a href="#" class="logo flex items-center text-3xl font-extrabold text-white">
+               <i class="fa-solid fa-paw h-8 w-8 mr-2 text-accent-orange"></i>
+                <span>Paw Paradise</span>
+            </a>
+
+            
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="./index.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Home</a>
+                <a href="./about.html"class="text-white hover:text-accent-orange transition duration-150 font-medium">About Us</a>
+                <a href="./login.html"class="text-white hover:text-accent-orange transition duration-150 font-medium border-b-2 border-accent-orange pb-1">Register</a>
+            </nav>
+            
+            <button id="mobile-menu-button" class="md:hidden text-white hover:text-accent-orange focus:outline-none p-2 rounded-lg transition duration-200" aria-label="Toggle mobile menu">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-havana-dark shadow-lg border-t border-havana-blue z-40">
+            <nav class="flex flex-col space-y-3 p-4">
+                <a href="./index.html" class="text-white hover:text-accent-orange transition duration-150 font-medium py-2">Home</a>
+                <a href="./about.html" class="text-white hover:text-accent-orange transition duration-150 font-medium py-2">About Us</a>
+                <a href="./login.html"class="text-white hover:text-accent-orange transition duration-150 font-medium py-2">Register</a>
+            </nav>
+        </div>
+    </header>
+    <!-- End Header -->
+
+
+    <!-- Main Content: Form Container -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12 flex justify-center items-start">
+        <div class="w-full max-w-md">
+
+            <div class="text-center mb-8">
+                <h1 id="form-header" class="text-4xl font-extrabold text-havana-blue mt-4">Welcome Back!</h1>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-2xl p-6 sm:p-8 border-t-8 border-accent-orange">
+                
+                <!-- Toggler Tabs -->
+                <div class="flex mb-6 space-x-2 p-1 bg-gray-100 rounded-lg">
+                    <button id="login-tab" onclick="toggleForm('login')" 
+                        class="flex-1 py-2.5 text-center font-semibold rounded-lg transition duration-200 bg-havana-dark text-white shadow-md">
+                        Login
+                    </button>
+                    <button id="signup-tab" onclick="toggleForm('signup')" 
+                        class="flex-1 py-2.5 text-center font-semibold rounded-lg transition duration-200 text-gray-700 hover:bg-white">
+                        Sign Up
+                    </button>
+                </div>
+
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-6">
+                    
+                    <div>
+                        <label for="login-email" class="block text-sm font-medium text-havana-dark mb-1">Email Address</label>
+                        <input type="email" id="login-email" name="email" required 
+                            class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                    </div>
+                    
+                    <div>
+                        <label for="login-password" class="block text-sm font-medium text-havana-dark mb-1">Password</label>
+                        <input type="password" id="login-password" name="password" required 
+                            class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                    </div>
+                    
+                    <!-- Login Button with Loading State -->
+                    <button type="submit" id="login-button"
+                        class="w-full bg-accent-orange text-white font-bold py-3 rounded-lg hover:bg-orange-600 transition duration-300 shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed">
+                        <span id="login-button-text" class="flex items-center justify-center">Log In</span>
+                        <span id="login-spinner" class="hidden flex items-center justify-center">
+                            <i class="fas fa-spinner fa-spin mr-2"></i> Processing...
+                        </span>
+                    </button>
+                    
+                    <p class="text-center text-sm text-gray-500 pt-2">
+                        <a href="#" onclick="showModal('Action', 'Password reset flow initiated.')" class="text-havana-blue hover:underline">Forgot Password?</a>
+                    </p>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signup-form" class="space-y-6 hidden">
+                    
+                    <div>
+                        <label for="signup-name" class="block text-sm font-medium text-havana-dark mb-1">Full Name</label>
+                        <input type="text" id="signup-name" name="name" required 
+                            class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                    </div>
+
+                    <div>
+                        <label for="signup-email" class="block text-sm font-medium text-havana-dark mb-1">Email Address</label>
+                        <input type="email" id="signup-email" name="email" required 
+                            class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                        <p class="text-xs text-gray-400 mt-1">Must be a valid email address.</p>
+                    </div>
+
+                    <div>
+                        <label for="signup-phone" class="block text-sm font-medium text-havana-dark mb-1">Phone</label>
+                        <input type="tel" id="signup-phone" name="phone" placeholder="Optional" 
+                            class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                    </div>
+
+                    <div>
+                        <label for="signup-address" class="block text-sm font-medium text-havana-dark mb-1">Address</label>
+                        <input type="text" id="signup-address" name="address" placeholder="Optional" 
+                            class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                    </div>
+
+                    <div>
+                        <label for="signup-residence" class="block text-sm font-medium text-havana-dark mb-1">Residence Type</label>
+                        <select id="signup-residence" name="residence" class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                            <option value="House">House</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Condo">Condo</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="signup-password" class="block text-sm font-medium text-havana-dark mb-1">Password</label>
+                        <input type="password" id="signup-password" name="password" required minlength="6"
+                            class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                        <p class="text-xs text-gray-400 mt-1">Minimum 6 characters required.</p>
+                    </div>
+
+                    <div>
+                        <label for="signup-confirm-password" class="block text-sm font-medium text-havana-dark mb-1">Confirm Password</label>
+                        <input type="password" id="signup-confirm-password" name="confirmPassword" required
+                            class="form-input w-full p-3 border border-havana-light rounded-lg transition duration-150">
+                    </div>
+                    
+                    <!-- Sign Up Button with Loading State -->
+                    <button type="submit" id="signup-button"
+                        class="w-full bg-havana-blue text-white font-bold py-3 rounded-lg hover:bg-havana-dark transition duration-300 shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed">
+                        <span id="signup-button-text" class="flex items-center justify-center">Create Account</span>
+                        <span id="signup-spinner" class="hidden flex items-center justify-center">
+                            <i class="fas fa-spinner fa-spin mr-2"></i> Creating...
+                        </span>
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-havana-blue text-white py-16 mt-12 border-t border-havana-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center md:text-left">
+                
+                <div>
+                    
+                    <a href="#" class="flex items-center justify-center md:justify-start text-2xl font-extrabold text-white mb-4">
+                        <i class="fa-solid fa-paw h-7 w-7 mr-2 text-accent-orange"></i>
+                        <span>Paw Paradise</span>
+                    </a>
+                    <p class="text-havana-light text-sm max-w-xs mx-auto md:mx-0">
+                        Dedicated to finding loving, permanent homes for every animal in our care. Give a second chance at happiness.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-5 text-accent-orange">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href ="./index.html" class="text-havana-light hover:text-white transition duration-200">Home</a></li>
+                        <li><a href="./about.html" class="text-havana-light hover:text-white transition duration-200">About Us</a></li>
+                        <li><a href="./login.html" class="text-havana-light hover:text-white transition duration-200">Register</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-havana-dark text-center">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-400">
+                <p>&copy; 2025 Paw Paradise. All rights reserved.</p>
+                <div class="space-x-4 mt-3 sm:mt-0">
+                    <a href="#"  class="hover:text-white transition duration-200">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition duration-200">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer -->
+    
+    <!-- Custom Modal Structure (for errors/success) -->
+    <div id="custom-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-[9999] transition-opacity duration-300 modal-inactive">
+        <div id="modal-content" class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-11/12 transform scale-90 transition-transform duration-300">
+            <h3 id="modal-title" class="text-2xl font-bold text-havana-blue mb-4"></h3>
+            <p id="modal-message" class="text-gray-600 mb-6"></p>
+            <div class="flex justify-end">
+                <button onclick="hideModal()" class="bg-accent-orange text-white font-bold py-2 px-6 rounded-lg hover:bg-orange-600 transition duration-300 shadow-md">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backend API Integration -->
+    <script src="../backend/api-integration.js"></script>
+
+    <script>
+        // --- Custom Modal Functions ---
+        function showModal(title, message, isError = true) {
+            const modal = document.getElementById('custom-modal');
+            const modalContent = document.getElementById('modal-content');
+            const titleElement = document.getElementById('modal-title');
+            
+            titleElement.textContent = title;
+            document.getElementById('modal-message').textContent = message;
+
+            // Apply error/success styling to the title
+            if (isError) {
+                titleElement.classList.add('text-red-600');
+                titleElement.classList.remove('text-havana-blue');
+            } else {
+                titleElement.classList.remove('text-red-600');
+                titleElement.classList.add('text-havana-blue');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex', 'modal-inactive');
+
+            setTimeout(() => {
+                modal.classList.remove('modal-inactive');
+                modal.classList.add('modal-active');
+                modalContent.classList.remove('scale-90');
+            }, 10); 
+        }
+
+        function hideModal() {
+            const modal = document.getElementById('custom-modal');
+            const modalContent = document.getElementById('modal-content');
+            
+            modal.classList.remove('modal-active');
+            modal.classList.add('modal-inactive');
+            modalContent.classList.add('scale-90');
+
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 300); // Matches the 300ms transition duration
+        }
+        
+        // --- Header Mobile Menu Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('open');
+                if (mobileMenu.classList.contains('open')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Close menu on resize (desktop)
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768 && mobileMenu.classList.contains('open')) {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Initial form state setup
+            toggleForm('login'); 
+        });
+
+
+        // --- Form Toggling Logic ---
+        function toggleForm(formType) {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const loginTab = document.getElementById('login-tab');
+            const signupTab = document.getElementById('signup-tab');
+            const header = document.getElementById('form-header');
+
+            if (formType === 'login') {
+                // Show Login Form
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                
+                // Style Tabs
+                loginTab.classList.add('bg-havana-dark', 'text-white', 'shadow-md');
+                loginTab.classList.remove('text-gray-700', 'hover:bg-white');
+                signupTab.classList.add('text-gray-700', 'hover:bg-white');
+                signupTab.classList.remove('bg-havana-dark', 'text-white', 'shadow-md');
+                
+                header.textContent = 'Welcome Back!';
+            } else {
+                // Show Sign Up Form
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                
+                // Style Tabs
+                signupTab.classList.add('bg-havana-dark', 'text-white', 'shadow-md');
+                signupTab.classList.remove('text-gray-700', 'hover:bg-white');
+                loginTab.classList.add('text-gray-700', 'hover:bg-white');
+                loginTab.classList.remove('bg-havana-dark', 'text-white', 'shadow-md');
+                
+                header.textContent = 'Join Our Paw Family!';
+            }
+        }
+
+        // --- Loading State Functions ---
+        function showLoading(formType) {
+            const button = document.getElementById(`${formType}-button`);
+            const text = document.getElementById(`${formType}-button-text`);
+            const spinner = document.getElementById(`${formType}-spinner`);
+
+            button.disabled = true;
+            text.classList.add('hidden');
+            spinner.classList.remove('hidden');
+        }
+
+        function hideLoading(formType) {
+            const button = document.getElementById(`${formType}-button`);
+            const text = document.getElementById(`${formType}-button-text`);
+            const spinner = document.getElementById(`${formType}-spinner`);
+
+            button.disabled = false;
+            text.classList.remove('hidden');
+            spinner.classList.add('hidden');
+        }
+
+
+        // --- Validation Helpers ---
+
+        // Basic email format check
+        function isValidEmail(email) {
+            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        // --- Form Submission Handlers (Mocked) ---
+
+        function handleLogin(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            // 1. Check for empty fields
+            if (!email || !password) {
+                showModal('Validation Error', 'Please fill in both Email and Password fields.', true);
+                return;
+            }
+            
+            // 2. Check email format
+            if (!isValidEmail(email)) {
+                showModal('Validation Error', 'Please enter a valid email address.', true);
+                return;
+            }
+
+            // Start loading simulation
+            showLoading('login');
+            
+                // Stop loading regardless of success/failure
+                setTimeout(() => {
+                   hideLoading('login');
+                   showModal('Login Successful!', `Welcome back! Redirecting...`, false);
+
+                // ⭐ Redirect to adoption.html after success
+                   setTimeout(() => {
+                        window.location.href = "adopt.html";
+                    }, 1000);
+
+                    document.getElementById('login-form').reset();
+
+                }, 1500);
+        }
+
+        function handleSignUp(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            let validationFailed = false;
+
+            // 1. Check for empty fields
+            if (!name || !email || !password || !confirmPassword) {
+                showModal('Validation Error', 'All fields are required for sign up.', true);
+                validationFailed = true;
+            }
+
+            // 2. Check email format
+            else if (!isValidEmail(email)) {
+                showModal('Validation Error', 'Please enter a valid email address.', true);
+                validationFailed = true;
+            }
+            
+            // 3. Check password length
+            else if (password.length < 6) {
+                showModal('Validation Error', 'Password must be at least 6 characters long.', true);
+                validationFailed = true;
+            }
+
+            // 4. Check if passwords match
+            else if (password !== confirmPassword) {
+                showModal('Validation Error', 'The password and confirmation password do not match.', true);
+                validationFailed = true;
+            }
+
+            if (validationFailed) {
+                return;
+            }
+            
+            showLoading('signup');
+
+            setTimeout(() => {
+               hideLoading('signup');
+
+               showModal('Sign Up Successful!', `Welcome, ${name}! Redirecting...`, false);
+
+        // ⭐ Redirect after signup
+               setTimeout(() => {
+                   window.location.href = "adoption.html";
+                }, 1500);
+
+                document.getElementById('signup-form').reset();
+
+            }, 2000);
+        }
+    </script>
+    
+
+</body>
+</html>

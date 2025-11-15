@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Paw Paradise</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Working Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        #mobile-menu {
+            transition: transform 0.3s ease-out;
+            transform: translateY(-100%);
+        }
+        #mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        .modal-active {
+            opacity: 1;
+        }
+        .modal-inactive {
+            opacity: 0;
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'accent-orange': '#f97316',
+                        'havana-blue': '#3A6D88',
+                        'havana-dark': '#1F3745',
+                        'havana-light': '#9BB8C5',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="bg-havana-blue shadow-xl sticky top-0 z-50 border-b border-havana-dark"> 
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            
+            <!-- CLEAN FIXED LOGO (One Paw Icon) -->
+            <a href="#" class="flex items-center text-3xl font-extrabold text-white">
+                <i class="fa-solid fa-paw h-8 w-8 mr-3 text-accent-orange"></i>
+                <span>Paw Paradise</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="./index.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Home</a>
+                <a href="./about.html" class="text-white hover:text-accent-orange transition duration-150 font-medium border-b-2 border-accent-orange pb-1">About Us</a>
+                <a href="./login.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Register</a>
+            </nav>
+            
+            <button id="mobile-menu-button" class="md:hidden text-white hover:text-accent-orange p-2 rounded-lg transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-havana-dark shadow-lg border-t border-havana-blue z-40">
+            <nav class="flex flex-col space-y-3 p-4">
+                <a href="./index.html" class="text-white hover:text-accent-orange py-2">Home</a>
+                <a href="./about.html" class="text-accent-orange font-bold py-2 border-l-4 border-accent-orange pl-2">About Us</a>
+                <a href="./login.html" class="text-white hover:text-accent-orange py-2">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+
+        <section class="text-center mb-16 p-8 bg-white rounded-2xl shadow-lg border-t-4 border-accent-orange">
+            <h2 class="text-5xl md:text-6xl font-extrabold text-havana-blue mb-4">
+                Our Mission: A Second Chance at <span class="text-accent-orange">Happiness</span>.
+            </h2>
+            <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                Paw Paradise is a non-profit organization dedicated to rescuing, rehabilitating,
+                and rehoming abandoned and neglected animals.
+            </p>
+        </section>
+
+        <!-- Impact Cards -->
+        <section class="mb-16">
+            <h3 class="text-3xl font-bold text-center text-havana-blue mb-8">Paw Paradise By The Numbers</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center border-b-4 border-havana-blue">
+                    <div class="text-4xl font-extrabold text-accent-orange">2,100+</div>
+                    <p class="text-gray-600">Pets Adopted</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md text-center border-b-4 border-havana-blue">
+                    <div class="text-4xl font-extrabold text-accent-orange">350</div>
+                    <p class="text-gray-600">Active Volunteers</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md text-center border-b-4 border-havana-blue">
+                    <div class="text-4xl font-extrabold text-accent-orange">10,000</div>
+                    <p class="text-gray-600">Meals Served</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md text-center border-b-4 border-havana-blue">
+                    <div class="text-4xl font-extrabold text-accent-orange">98%</div>
+                    <p class="text-gray-600">Success Rate</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journey Section -->
+        <section class="bg-white p-8 sm:p-12 lg:p-16 rounded-2xl shadow-2xl mb-16">
+            <div class="mb-8 rounded-xl overflow-hidden shadow-xl">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.PtPQoINH9y61bpauZ_yMOAHaE8?pid=Api&P=0&h=180"
+                     class="w-full object-cover h-48 md:h-64">
+            </div>
+
+            <h3 class="text-4xl font-bold mb-6 text-havana-blue">Our Journey</h3>
+
+            <div class="space-y-4 mb-10">
+                <div class="p-3 rounded-xl shadow-md border-l-4 border-accent-orange bg-gray-50">
+                    <p class="text-xs text-accent-orange">2010</p>
+                    <h4 class="text-base font-bold text-havana-blue">Garage Inception</h4>
+                    <p class="text-xs text-gray-600">Started with a small team rescuing local animals.</p>
+                </div>
+
+                <div class="p-3 rounded-xl shadow-md border-l-4 border-accent-orange bg-gray-50">
+                    <p class="text-xs text-accent-orange">2015</p>
+                    <h4 class="text-base font-bold text-havana-blue">First Shelter</h4>
+                    <p class="text-xs text-gray-600">Opened a proper rescue facility.</p>
+                </div>
+
+                <div class="p-3 rounded-xl shadow-md border-l-4 border-accent-orange bg-gray-50">
+                    <p class="text-xs text-accent-orange">2018</p>
+                    <h4 class="text-base font-bold text-havana-blue">Rehab Program</h4>
+                    <p class="text-xs text-gray-600">Started behavioral rehab for traumatized animals.</p>
+                </div>
+
+                <div class="p-3 rounded-xl shadow-md border-l-4 border-accent-orange bg-gray-50">
+                    <p class="text-xs text-accent-orange">2022</p>
+                    <h4 class="text-base font-bold text-havana-blue">1000th Adoption</h4>
+                    <p class="text-xs text-gray-600">Celebrated a huge milestone.</p>
+                </div>
+            </div>
+
+            <h4 class="text-3xl font-bold mb-6 text-havana-blue border-t pt-6">Our Core Beliefs</h4>
+
+            <div class="space-y-6">
+                <div class="bg-gray-50 p-5 rounded-xl shadow-lg border-l-8 border-accent-orange flex space-x-4">
+                    <i class="fa-solid fa-heart text-3xl text-havana-blue"></i>
+                    <div>
+                        <h5 class="text-xl font-bold text-havana-dark">Unconditional Care</h5>
+                        <p class="text-gray-600">Providing total care until adoption.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-5 rounded-xl shadow-lg border-l-8 border-accent-orange flex space-x-4">
+                    <i class="fa-solid fa-handshake-angle text-3xl text-havana-blue"></i>
+                    <div>
+                        <h5 class="text-xl font-bold text-havana-dark">Community Partnership</h5>
+                        <p class="text-gray-600">Working with vets, foster homes, and NGOs.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-5 rounded-xl shadow-lg border-l-8 border-accent-orange flex space-x-4">
+                    <i class="fa-solid fa-house-chimney text-3xl text-havana-blue"></i>
+                    <div>
+                        <h5 class="text-xl font-bold text-havana-dark">Permanent Placement</h5>
+                        <p class="text-gray-600">Ensuring lifetime matches.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="text-center p-12 bg-havana-blue rounded-2xl shadow-2xl">
+            <h3 class="text-4xl font-bold text-white mb-4">Ready to Change a Life?</h3>
+            <button class="bg-accent-orange text-havana-dark font-bold py-3 px-8 rounded-full hover:bg-yellow-400">
+                View Adoptable Pets
+            </button>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-havana-blue text-white py-16 mt-12 border-t border-havana-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center md:text-left">
+                
+                <div>
+                    <a href="#" class="flex items-center justify-center md:justify-start text-2xl font-extrabold text-white mb-4">
+                        <i class="fa-solid fa-paw h-7 w-7 mr-2 text-accent-orange"></i>
+                        <span>Paw Paradise</span>
+                    </a>
+                    <p class="text-havana-light text-sm max-w-xs mx-auto md:mx-0">
+                        Dedicated to finding loving homes for every rescue.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-semibold mb-5 text-accent-orange">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="./index.html" class="text-havana-light hover:text-white">Home</a></li>
+                        <li><a href="./about.html" class="text-havana-light hover:text-white">About Us</a></li>
+                        <li><a href="./login.html" class="text-havana-light hover:text-white">Register</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Backend API Integration -->
+    <script src="../backend/api-integration.js"></script>
+
+    <!-- JS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const mobileMenuButton = document.getElementById("mobile-menu-button");
+            const mobileMenu = document.getElementById("mobile-menu");
+
+            mobileMenuButton.addEventListener("click", () => {
+                mobileMenu.classList.toggle("open");
+                document.body.style.overflow = mobileMenu.classList.contains("open") ? "hidden" : "";
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!mobileMenu.contains(e.target) &&
+                    !mobileMenuButton.contains(e.target) &&
+                    mobileMenu.classList.contains("open")) {
+                    mobileMenu.classList.remove("open");
+                    document.body.style.overflow = "";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Fur-ever Friend | Paw Paradise Adoption</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for the Paw Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Set Inter as the primary font */
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom styles for animations and better shadows */
+        .shadow-custom {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom background image for the hero section */
+        .hero-background {
+            /* Using a generic pet image link for demonstration */
+            background-image: url('https://tse2.mm.bing.net/th/id/OIP.65h9jn4uRAr45LCS4LIgsQHaEJ?pid=Api&P=0&h=180');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#3B82F6', 
+                        'secondary-green': '#10B981', 
+                        'text-dark': '#1F2937', 
+                        'bg-light': '#F3F4F6', /* Lighter gray for main BG */
+                        'accent-orange': '#F59E0B',
+                        // --- Custom Havana Blue Palette ---
+                        'havana-blue': '#3A6D88', // Main header/footer color
+                        'havana-dark': '#1F3745', // Dark contrast for button text/borders
+                        'havana-light': '#9BB8C5', // Light contrast for footer links
+                        // ----------------------------------
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-light text-text-dark font-inter">
+
+    <!-- Header & Navigation - HAVANA BLUE -->
+    <header class="bg-havana-blue shadow-xl sticky top-0 z-50 border-b border-havana-dark"> 
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            
+            <!-- Logo - PAW ICON -->
+            <a href="#" class="logo flex items-center text-3xl font-extrabold text-white">
+                <!-- Font Awesome Paw Icon -->
+                <i class="fa-solid fa-paw h-8 w-8 mr-2 text-accent-orange"></i>
+                <span>Paw Paradise</span>
+            </a>
+            
+            <!-- Desktop Nav (Updated to include Adopt A Pet link and use login.html) -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="./index.html" class="text-white hover:text-accent-orange transition duration-150 font-medium border-b-2 border-accent-orange pb-1">Home</a>
+                <a href="./about.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">About Us</a>
+                <a href="./login.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Register</a>
+                <a href="./admin.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Admin login</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-white hover:text-accent-orange focus:outline-none p-2 rounded-lg transition duration-200">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Drawer (Updated Adopt A Pet link) -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 right-0 bg-white shadow-xl z-40">
+        <nav class="flex flex-col p-4 space-y-3">
+            <a href="./index.html" class="text-gray-700 hover:bg-gray-100 px-3 py-2 rounded-lg font-medium">Home</a>
+            <!-- Adopt A Pet now links to login.html -->
+            <a href="./login.html" class="text-gray-700 hover:bg-gray-100 px-3 py-2 rounded-lg font-medium">Register</a>
+            <a href="./about.html" class="text-gray-700 hover:bg-gray-100 px-3 py-2 rounded-lg font-medium">About Us</a>
+        <nav> 
+    </div>
+
+    <main>
+        
+        <!-- Hero Banner: Full width with background image and overlay. LEFT-ALIGNED TEXT -->
+        <section class="hero-background relative py-24 md:py-32 flex items-center justify-center text-left">
+            
+            <!-- Dark Overlay for Readability -->
+            <div class="absolute inset-0 bg-black/50"></div> 
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-white">
+                
+                <!-- Content is now left-aligned by default due to parent class change -->
+                <div class="w-full">
+                    <span class="text-secondary-green font-semibold uppercase tracking-widest mb-3 block">Find Your Missing Piece</span>
+                    
+                    <h1 class="text-4xl lg:text-6xl font-extrabold leading-tight mb-6 max-w-2xl">
+                        A Loving Home. <br class="hidden sm:inline"><span class="text-accent-orange">A Grateful Friend.</span>
+                    </h1>
+                    
+                    <!-- Removed mx-auto to left-align the paragraph -->
+                    <p class="text-base mb-10 max-w-2xl">
+                        Explore our profiles of dogs, cats, and small animals waiting for their second chance at happiness and love in your family.
+                    </p>
+                    
+                    <!-- The button already points to login.html -->
+                    <a href="./login.html" class="inline-flex items-center bg-accent-orange text-havana-dark text-xl font-bold py-3 px-10 rounded-full hover:bg-yellow-400 transition duration-300 shadow-xl transform hover:scale-105 active:scale-95">
+                        Start Adopting &nbsp; &rarr;
+                    </a>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Adoption Process Section -->
+        <section class="adoption-process py-20 bg-bg-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- HEADING FOR ADOPTION PROCESS -->
+                <h2 class="text-4xl font-bold text-center text-text-dark mb-4">
+                    Your Path to Paw Paradise
+                </h2>
+                <p class="text-xl text-center text-gray-500 mb-12 max-w-3xl mx-auto">
+                    Follow these three simple steps to welcome your new family member. We're here to help you every step of the way.
+                </p>
+                
+                <!-- Process Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Step 1: Application -->
+                    <div class="flex flex-col items-center text-center p-8 bg-white rounded-2xl shadow-custom card-hover transition duration-300">
+                        <span class="text-6xl font-extrabold text-havana-blue mb-4">1</span>
+                        <!-- Icon: Form -->
+                        <svg class="w-16 h-16 text-accent-orange mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-4 0V3m0 2v4m-2 2h4m-4 2h4m-4 2h4"></path></svg>
+                        
+                        <h3 class="text-2xl font-bold text-text-dark mb-2">Submit Your Application</h3>
+                        <p class="text-gray-600">
+                            Tell us about your home, lifestyle, and experience with pets so we can find the perfect match.
+                        </p>
+                    </div>
+
+                    <!-- Step 2: Meet & Greet -->
+                    <div class="flex flex-col items-center text-center p-8 bg-white rounded-2xl shadow-custom card-hover transition duration-300">
+                        <span class="text-6xl font-extrabold text-havana-blue mb-4">2</span>
+                        <!-- Icon: Heart/Handshake -->
+                        <svg class="w-16 h-16 text-accent-orange mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0zM12 21.01V12M12 12H9M12 12h3M15 12V9M9 12V9"></path></svg>
+
+                        <h3 class="text-2xl font-bold text-text-dark mb-2">Meet & Greet</h3>
+                        <p class="text-gray-600">
+                            Spend quality time with your potential friend at the shelter to ensure you form a deep and lasting connection.
+                        </p>
+                    </div>
+
+                    <!-- Step 3: Finalize Adoption -->
+                    <div class="flex flex-col items-center text-center p-8 bg-white rounded-2xl shadow-custom card-hover transition duration-300">
+                        <span class="text-6xl font-extrabold text-havana-blue mb-4">3</span>
+                        <!-- Icon: Home -->
+                        <svg class="w-16 h-16 text-accent-orange mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7m-2-2v10a1 1 0 01-1 1h-6a1 1 0 01-1-1v-4a1 1 0 00-1-1h-2a1 1 0 00-1 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V9l7-7 7 7m0 0l2 2m-2-2v10a1 1 0 01-1 1h-6a1 1 0 01-1-1v-4a1 1 0 00-1-1h-2a1 1 0 00-1 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V9l7-7 7 7"></path></svg>
+
+                        <h3 class="text-2xl font-bold text-text-dark mb-2">Finalize Adoption</h3>
+                        <p class="text-gray-600">
+                            Complete the final paperwork, pay the adoption fee, and officially welcome your loving companion home!
+                        </p>
+                    </div>
+
+                </div>
+                
+                <!-- The button already points to login.html -->
+                <div class="text-center mt-12">
+                    <a href="./login.html" class="inline-flex items-center text-xl font-semibold bg-accent-orange text-havana-dark py-3 px-8 rounded-full hover:bg-yellow-400 transition duration-200 shadow-lg transform hover:scale-105">
+                        Start Your Application Now
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Placeholder for additional sections -->
+        <section class="py-12">
+            <!-- This section would eventually contain the actual pet listings -->
+        </section>
+
+    </main>
+    
+    <!-- Footer: Enhanced and Multi-Column Layout - HAVANA BLUE -->
+    <footer class="bg-havana-blue text-white py-16 mt-12 border-t border-havana-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Main Footer Content (3 Columns on Desktop) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+                
+                <!-- Column 1: Brand and Mission -->
+                <div>
+                    <!-- Logo - PAW ICON REPLACED -->
+                    <a href="#" class="flex items-center justify-center md:justify-start text-2xl font-extrabold text-white mb-4">
+                        <!-- Font Awesome Paw Icon -->
+                        <i class="fa-solid fa-paw h-7 w-7 mr-2 text-accent-orange"></i>
+                        <span>Paw Paradise</span>
+                    </a>
+                    <!-- Updated text color for harmony -->
+                    <p class="text-havana-light text-sm max-w-xs mx-auto md:mx-0">
+                        Dedicated to finding loving, permanent homes for every animal in our care. Give a second chance at happiness.
+                    </p>
+                </div>
+                
+                <!-- Column 2: Quick Links (Updated Adopt A Pet link) -->
+                <div>
+                    <!-- Title color is accent-orange -->
+                    <h4 class="text-xl font-semibold mb-5 text-accent-orange">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <!-- Updated text color for harmony -->
+                        <li><a href="index.html" class="text-havana-light hover:text-white transition duration-200">Home</a></li>
+                        <!-- Adopt A Pet now links to login.html -->
+                        <li><a href="login.html" class="text-havana-light hover:text-white transition duration-200">Register</a></li>
+                        <li><a href="about.html" class="text-havana-light hover:text-white transition duration-200">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Legal & Subscribe CTA -->
+                <div>
+                    <!-- Title color is accent-orange -->
+                    <h4 class="text-xl font-semibold mb-5 text-accent-orange">Stay Connected</h4>
+                     <!-- Updated text color for harmony -->
+                    <p class="text-havana-light text-sm mb-4">
+                        Get updates on new pets and events!
+                    </p>
+                    <!-- Updated button text color for contrast -->
+                    <button class="bg-accent-orange text-havana-dark font-bold py-2.5 px-6 rounded-lg w-full md:w-auto hover:bg-yellow-400 transition duration-300 shadow-lg">
+                        Sign Up for Newsletter
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            /**
+             * Toggles the visibility of the mobile navigation menu.
+             */
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+
+    <!-- Backend API Integration -->
+    <script src="../backend/api-integration.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Paw Paradise</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'havana-blue': '#3A6D88',
+                        'havana-dark': '#1F3745',
+                        'havana-light': '#9BB8C5',
+                        'accent-orange': '#F59E0B',
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- Custom Message Modal (Replaces alert/confirm) -->
+    <div id="messageModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[100] items-center justify-center">
+        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full transform transition-all scale-100" role="alertdialog">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-xl font-bold text-havana-dark">Message</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">&times;</button>
+            </div>
+            <p id="modalMessage" class="text-gray-700 mb-6"></p>
+            <div class="flex justify-end">
+                <button onclick="closeModal()" class="bg-havana-blue text-white px-4 py-2 rounded-lg hover:bg-havana-dark transition">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="bg-havana-blue shadow-xl sticky top-0 z-50 border-b border-havana-dark"> 
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="#" class="flex items-center text-3xl font-extrabold text-white">
+                <i class="fa-solid fa-paw text-accent-orange text-4xl mr-2"></i>
+                <span class="text-2xl">Paw Paradise Admin</span>
+            </a>
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="./index.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Home</a>
+                <a href="./adopt.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Adopt A Pet</a>
+                <a href="./about.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">About Us</a>
+            <button
+                    class="bg-accent-orange text-havana-dark font-bold py-2 px-5 rounded-full hover:bg-yellow-400 transition duration-300 shadow-md">
+                        Admin Account
+                    </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN ADMIN BOX -->
+    <div class="container mx-auto mt-10 p-6 bg-white shadow-lg rounded-xl mb-10">
+
+        <!-- Combined Title and User ID Display -->
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-6 border-b pb-3">
+            <h2 class="text-3xl font-bold text-havana-dark mb-2 md:mb-0">Admin Dashboard</h2>
+            <!-- User ID Display - MANDATORY for collaborative/multi-user apps -->
+            <p id="userIdDisplay" class="text-xs text-gray-500 font-mono bg-gray-100 p-2 rounded-lg break-all">
+                Admin ID: Loading...
+            </p>
+        </div>
+
+
+        <!-- ADD PET -->
+        <h3 class="text-2xl font-semibold text-havana-blue border-b pb-2 mb-4">Add Pet to Registry</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+            <input type="text" id="petName" placeholder="Pet Name (e.g., Sparky)" class="p-3 border border-gray-300 rounded-lg focus:ring-accent-orange focus:border-accent-orange transition">
+            <input type="number" id="petAge" placeholder="Pet Age (Years)" class="p-3 border border-gray-300 rounded-lg focus:ring-accent-orange focus:border-accent-orange transition">
+            <input type="text" id="petBreed" placeholder="Pet Breed (e.g., Beagle)" class="p-3 border border-gray-300 rounded-lg focus:ring-accent-orange focus:border-accent-orange transition">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+            <select id="petGender" class="p-3 border border-gray-300 rounded-lg focus:ring-accent-orange focus:border-accent-orange transition">
+                <option value="" disabled selected>Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+            <input type="text" id="petImage" placeholder="Image URL (Optional)" class="p-3 border border-gray-300 rounded-lg col-span-2 focus:ring-accent-orange focus:border-accent-orange transition">
+        </div>
+
+        <button onclick="addPet()" class="mt-6 bg-havana-blue text-white px-6 py-3 rounded-xl hover:bg-havana-dark transition shadow-md">
+            <i class="fa-solid fa-plus mr-2"></i> Add Pet
+        </button>
+
+        <hr class="my-8 border-t-2 border-gray-200">
+
+        <!-- DELETE PET -->
+        <h3 class="text-2xl font-semibold text-havana-blue border-b pb-2 mb-4">Remove Pet from Registry</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+            <input type="text" id="deleteName" placeholder="Pet Name" class="p-3 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition">
+            <input type="number" id="deleteAge" placeholder="Pet Age" class="p-3 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition">
+            <select id="deleteGender" class="p-3 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition">
+                <option value="" disabled selected>Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+        </div>
+
+        <button onclick="deletePet()" class="mt-6 bg-red-600 text-white px-6 py-3 rounded-xl hover:bg-red-700 transition shadow-md">
+            <i class="fa-solid fa-trash-can mr-2"></i> Delete Pet
+        </button>
+
+        <hr class="my-8 border-t-2 border-gray-200">
+
+        <!-- ===================== ADOPTION FORMS SECTION ===================== -->
+        <h3 class="text-2xl font-semibold text-havana-blue mb-4">Submitted Adoption Applications</h3>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-300 rounded-lg shadow-lg" id="appTable">
+                <thead class="bg-havana-dark text-white sticky top-0">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Name</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Email</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Phone</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Residence</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Submitted Pet</th>
+                        <th class="px-6 py-3 text-left text-sm font-medium">Date</th>
+                    </tr>
+                </thead>
+                <tbody id="adoptionList" class="divide-y divide-gray-200 bg-white">
+                    <tr>
+                        <td colspan="6" class="p-4 text-center text-gray-500">Loading applications...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <p id="noForms" class="text-gray-500 text-center mt-4 hidden">
+            No adoption applications submitted yet.
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-havana-dark text-white p-4 text-center text-sm">
+        <p>&copy; 2024 Paw Paradise. Admin Panel.</p>
+    </footer>
+
+<!-- Backend API Integration -->
+<script src="../backend/api-integration.js"></script>
+
+<!-- Firebase Modular SDK Imports -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, collection, addDoc, getDocs, deleteDoc, query, where, onSnapshot, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // --- GLOBAL VARIABLES & FIREBASE INITIALIZATION ---
+
+    // Global variables provided by the environment
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+    let app, db, auth, userId = null;
+    let isAuthReady = false;
+
+    // --- Message Modal Functions ---
+    const modal = document.getElementById('messageModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+
+    window.showMessage = (title, message, isError = false) => {
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+        
+        if (isError) {
+            modalTitle.classList.add('text-red-600');
+        } else {
+            modalTitle.classList.remove('text-red-600');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    };
+
+    window.closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    };
+
+    // --- Firestore Collection References ---
+    // Pets and applications are stored as public data
+    const petsCollectionRef = () => collection(db, `artifacts/${appId}/public/data/pets`);
+    const applicationsCollectionRef = () => collection(db, `artifacts/${appId}/public/data/applications`);
+
+    async function initializeFirebase() {
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+            setLogLevel('debug'); // Enable Firestore logging
+
+            // Sign in using custom token or anonymously
+            if (initialAuthToken) {
+                await signInWithCustomToken(auth, initialAuthToken);
+            } else {
+                await signInAnonymously(auth);
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    userId = user.uid;
+                    document.getElementById('userIdDisplay').textContent = `Admin ID: ${userId}`;
+                    isAuthReady = true;
+                    // Start listeners only after auth is confirmed
+                    setupFirestoreListeners();
+                } else {
+                    // Fallback to a random ID if user is not authenticated (though security rules might prevent writes)
+                    userId = crypto.randomUUID(); 
+                    isAuthReady = true;
+                    document.getElementById('userIdDisplay').textContent = `Admin ID: Anonymous (${userId.substring(0, 8)}...)`;
+                    console.log("User signed out or anonymous.");
+                    // Still attempt to set up listeners, relying on security rules for access control.
+                    setupFirestoreListeners();
+                }
+            });
+
+        
+    }
+
+    // --- FIRESTORE CRUD OPERATIONS ---
+
+    window.addPet = async () => {
+        if (!isAuthReady) {
+            return showMessage("Authentication", "Please wait for authentication to complete.", true);
+        }
+        
+        const petName = document.getElementById("petName").value.trim();
+        const petAge = parseInt(document.getElementById("petAge").value);
+        const petBreed = document.getElementById("petBreed").value.trim();
+        const petGender = document.getElementById("petGender").value.trim();
+        const petImage = document.getElementById("petImage").value.trim() || "https://placehold.co/400x300/6D883A/ffffff?text=No+Image";
+
+        if (!petName || isNaN(petAge) || !petBreed || !petGender) {
+            return showMessage("Input Error", "Please ensure all required fields (Name, Age, Breed, Gender) are filled correctly.", true);
+        }
+
+        try {
+            await addDoc(petsCollectionRef(), {
+                name: petName,
+                age: petAge,
+                breed: petBreed,
+                gender: petGender,
+                image: petImage,
+                addedBy: userId,
+                addedAt: new Date().toISOString()
+            });
+
+            showMessage("Success", `${petName} has been added to the registry!`);
+
+            // Clear fields
+            document.getElementById("petName").value = "";
+            document.getElementById("petAge").value = "";
+            document.getElementById("petBreed").value = "";
+            document.getElementById("petGender").value = "";
+            document.getElementById("petImage").value = "";
+        } catch (error) {
+            console.error("Error adding pet:", error);
+            showMessage("Database Error", "Failed to add pet to the database. Check console for details.", true);
+        }
+    }
+
+    window.deletePet = async () => {
+        if (!isAuthReady) {
+            return showMessage("Authentication", "Please wait for authentication to complete.", true);
+        }
+
+        const name = document.getElementById("deleteName").value.trim();
+        const age = parseInt(document.getElementById("deleteAge").value);
+        const gender = document.getElementById("deleteGender").value.trim();
+
+        if (!name || isNaN(age) || !gender) {
+            showMessage("Input Error", "Please fill name, age (number), and gender to delete a pet.", true);
+            return;
+        }
+
+        try {
+            // Find the pet document(s) matching the criteria
+            const q = query(petsCollectionRef(), 
+                where("name", "==", name),
+                where("age", "==", age),
+                where("gender", "==", gender)
+            );
+
+            const snapshot = await getDocs(q);
+            let deletedCount = 0;
+
+            if (snapshot.empty) {
+                return showMessage("Not Found", "No matching pet found to delete.");
+            }
+
+            // Delete all matching documents (usually only one)
+            snapshot.forEach(async (d) => {
+                // Ensure the path is correct: artifacts/{appId}/public/data/pets/{docId}
+                await deleteDoc(doc(db, `artifacts/${appId}/public/data/pets`, d.id));
+                deletedCount++;
+            });
+            
+            // Clear fields
+            document.getElementById("deleteName").value = "";
+            document.getElementById("deleteAge").value = "";
+            document.getElementById("deleteGender").value = "";
+
+            showMessage("Success", `${deletedCount} pet(s) named ${name} deleted successfully!`);
+
+        } catch (error) {
+            console.error("Error deleting pet:", error);
+            showMessage("Database Error", "Failed to delete pet from the database. Check console for details.", true);
+        }
+    }
+
+    // --- REAL-TIME LISTENERS ---
+
+    function setupFirestoreListeners() {
+        if (!isAuthReady || !db) return;
+        
+        // Listener for Adoption Applications
+        onSnapshot(applicationsCollectionRef(), (snapshot) => {
+            const tableBody = document.getElementById("adoptionList");
+            const noFormsMsg = document.getElementById("noForms");
+            
+            tableBody.innerHTML = ""; // Clear existing rows
+
+            if (snapshot.empty) {
+                noFormsMsg.classList.remove("hidden");
+                // Clear loading message by adding a simple "No applications" row
+                tableBody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">No applications received yet.</td></tr>';
+                return;
+            }
+
+            noFormsMsg.classList.add("hidden");
+
+            snapshot.forEach(doc => {
+                const app = doc.data();
+                // Safely convert Firestore Timestamp or ISO string to local date/time
+                const submittedDate = app.submittedAt ? new Date(app.submittedAt).toLocaleString() : 'N/A';
+                
+                tableBody.innerHTML += `
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${app.name || 'N/A'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-havana-blue">${app.email || 'N/A'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${app.phone || 'N/A'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${app.residenceType || 'N/A'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700 font-semibold">${app.petName || 'All'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${submittedDate}</td>
+                    </tr>
+                `;
+            });
+
+        }, (error) => {
+            console.error("Error fetching applications:", error);
+            document.getElementById("adoptionList").innerHTML = '<tr><td colspan="6" class="p-4 text-center text-red-500">Error loading applications data.</td></tr>';
+        });
+
+    }
+
+    // Start Firebase Initialization
+    initializeFirebase();
+
+</script>
+
+<!-- Footer -->
+    <footer class="bg-havana-blue text-white py-16 mt-12 border-t border-havana-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center md:text-left">
+                
+                <div>
+                    
+                    <a href="#" class="flex items-center justify-center md:justify-start text-2xl font-extrabold text-white mb-4">
+                        <i class="fa-solid fa-paw h-7 w-7 mr-2 text-accent-orange"></i>
+                        <span>Paw Paradise</span>
+                    </a>
+                    <p class="text-havana-light text-sm max-w-xs mx-auto md:mx-0">
+                        Dedicated to finding loving, permanent homes for every animal in our care. Give a second chance at happiness.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-5 text-accent-orange">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href ="index.html" class="text-havana-light hover:text-white transition duration-200">Home</a></li>
+                        <li><a href="about.html" class="text-havana-light hover:text-white transition duration-200">About Us</a></li>
+                        <li><a href="login.html" class="text-havana-light hover:text-white transition duration-200">Register</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-havana-dark text-center">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-400">
+                <p>&copy; 2025 Paw Paradise. All rights reserved.</p>
+                <div class="space-x-4 mt-3 sm:mt-0">
+                    <a href="#"  class="hover:text-white transition duration-200">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition duration-200">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- End Footer -->
+
+</body>
+</html>

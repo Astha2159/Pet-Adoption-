@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | Paw Paradise</title>
+    
+    <!-- Load Font Awesome for Icons (Paw) -->
+    <!-- Replaced deprecated script with modern CDN link for reliability -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Custom font import for a cleaner look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for button hover effect */
+        .register-button {
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .register-button:hover {
+            transform: translateY(-1px);
+        }
+        .register-button:active {
+            transform: translateY(1px);
+        }
+    </style>
+    
+    <script>
+        // Custom Tailwind Configuration (from your input)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#3B82F6', 
+                        'accent-orange': '#F59E0B',
+                        // --- Custom Havana Blue Palette ---
+                        'havana-blue': '#3A6D88', // Main header/footer color
+                        'havana-dark': '#1F3745', // Dark contrast for button text/borders
+                        'havana-light': '#9BB8C5', // Light contrast for footer links
+                        // ----------------------------------
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-havana-blue shadow-xl sticky top-0 z-50 border-b border-havana-dark"> 
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            
+            <!-- Logo and Brand Name (NEWLY ADDED) -->
+            <a href="index.html" class="flex items-center text-3xl font-extrabold text-white">
+                <i class="fa-solid fa-paw text-accent-orange text-4xl mr-2"></i>
+                <span class="text-2xl">Paw Paradise</span>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="./index.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Home</a>
+                <a href="./adopt.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Adopt A Pet</a>
+                <a href="./about.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">About Us</a>
+                <!-- Highlighted current page -->
+                <a href="./admin.html" class="text-white hover:text-accent-orange transition duration-150 font-medium border-b-2 border-accent-orange pb-1">Admin Login</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-white hover:text-accent-orange focus:outline-none p-2 rounded-lg transition duration-200">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Content -->
+    <div id="mobile-menu" class="hidden md:hidden bg-havana-dark border-b border-havana-dark px-4 pb-4">
+        <nav class="flex flex-col space-y-2 pt-2">
+            <a href="./index.html" class="text-white hover:text-accent-orange transition duration-150 font-medium p-2 rounded-md">Home</a>
+            <a href="./adopt.html" class="text-white hover:text-accent-orange transition duration-150 font-medium p-2 rounded-md">Adopt A Pet</a>
+            <a href="./about.html" class="text-white hover:text-accent-orange transition duration-150 font-medium p-2 rounded-md">About Us</a>
+            <a href="./admin.html" class="text-accent-orange transition duration-150 font-medium p-2 rounded-md bg-havana-blue">Admin Login</a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT - ADMIN REGISTRATION FORM -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <!-- Registration Container Card -->
+        <div class="w-full max-w-lg bg-white rounded-xl shadow-2xl p-8 space-y-6 my-12">
+
+            <header class="text-center">
+                <h1 class="text-3xl font-extrabold text-gray-900 mb-2">Admin Registration</h1>
+                <p class="text-gray-500">Create a new administrator account using email.</p>
+            </header>
+
+            <form id="registrationForm" class="space-y-4">
+                <!-- Full Name -->
+                <div>
+                    <label for="adminName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input
+                        type="text"
+                        id="adminName"
+                        name="adminName"
+                        required
+                        placeholder="Enter full name"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out"
+                    >
+                </div>
+                
+                <!-- Email (Used as Login Identifier) -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        placeholder="Enter email address"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out"
+                    >
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        placeholder="Create a password"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out"
+                    >
+                </div>
+                
+                <!-- Re-enter Password -->
+                <div>
+                    <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1">Re-enter Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        required
+                        placeholder="Confirm your password"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out"
+                    >
+                </div>
+
+                <!-- Message Area -->
+                <div id="messageArea" role="status" class="min-h-[20px] text-sm font-medium text-center pt-2">
+                    <!-- Status messages will appear here -->
+                </div>
+
+                <button
+                    type="submit"
+                    class="register-button w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-lg font-semibold text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+                >
+                    Register Account
+                </button>
+            </form>
+
+            <footer class="text-center text-xs text-gray-400 pt-4 border-t border-gray-100">
+                <p>Demo successful: Data validation and password matching are handled by JavaScript.</p>
+            </footer>
+        </div>
+    </main>
+    <!-- END MAIN CONTENT -->
+
+    <!-- FOOTER -->
+    <footer class="bg-havana-blue text-white py-16 mt-12 border-t border-havana-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Main Footer Content (3 Columns on Desktop) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+                
+                <!-- Column 1: Brand and Mission -->
+                <div>
+                    <!-- Logo - NOW USING FONT AWESOME ICON -->
+                    <a href="#" class="flex items-center justify-center md:justify-start text-2xl font-extrabold text-white mb-4">
+                        <!-- Font Awesome Paw Icon -->
+                        <i class="fa-solid fa-paw text-accent-orange text-3xl mr-2"></i>
+                        <span>Paw Paradise</span>
+                    </a>
+                    <!-- Updated text color for harmony -->
+                    <p class="text-havana-light text-sm max-w-xs mx-auto md:mx-0">
+                        Dedicated to finding loving, permanent homes for every animal in our care. Give a second chance at happiness.
+                    </p>
+                </div>
+                
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <!-- Title color is accent-orange -->
+                    <h4 class="text-xl font-semibold mb-5 text-accent-orange">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <!-- Updated text color for harmony -->
+                        <li><a href="index.html" class="text-havana-light hover:text-white transition duration-200">Home</a></li>
+                        <li><a href="adopt.html" class="text-havana-light hover:text-white transition duration-200">Adopt A Pet</a></li>
+                        <li><a href="about.html" class="text-havana-light hover:text-white transition duration-200">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Legal & Subscribe CTA -->
+                <div>
+                    <!-- Title color is accent-orange -->
+                    <h4 class="text-xl font-semibold mb-5 text-accent-orange">Stay Connected</h4>
+                      <!-- Updated text color for harmony -->
+                    <p class="text-havana-light text-sm mb-4">
+                        Get updates on new pets and events!
+                    </p>
+                    <!-- Updated button text color for contrast -->
+                    <button class="bg-accent-orange text-havana-dark font-bold py-2.5 px-6 rounded-lg w-full md:w-auto hover:bg-yellow-400 transition duration-300 shadow-lg">
+                        Sign Up for Newsletter
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Copyright and Legal Bar (Bottom) -->
+        <div class="mt-12 pt-6 border-t border-havana-dark text-center">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-400">
+                <p>&copy; 2025 Paw Paradise. All rights reserved.</p>
+                <div class="space-x-4 mt-3 sm:mt-0">
+                    <a href="#" class="hover:text-white transition duration-200">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition duration-200">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- END FOOTER -->
+
+    <!-- Backend API Integration -->
+    <script src="../backend/api-integration.js"></script>
+
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // UPDATED REGISTRATION + REDIRECT FUNCTION
+        function handleRegistration(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('adminName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pass = document.getElementById('password').value;
+            const cpass = document.getElementById('confirmPassword').value;
+            const msg = document.getElementById('messageArea');
+
+            msg.textContent = "";
+            msg.className = "min-h-[20px] text-sm font-semibold text-center";
+
+            if (!name || !email || !pass || !cpass) {
+                msg.textContent = "Please fill all fields.";
+                msg.classList.add("text-red-600");
+                return;
+            }
+
+            if (pass !== cpass) {
+                msg.textContent = "Passwords do not match!";
+                msg.classList.add("text-red-600");
+                return;
+            }
+
+            msg.textContent = "Registration Successful! Redirecting...";
+            msg.classList.add("text-green-600");
+
+            
+            setTimeout(() => {
+                // In a real application, this would redirect to the admin login or dashboard.
+                window.location.href = "admin_dashboard.html";
+            }, 2000);
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', handleRegistration);
+    </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Adoption Application - Paw Paradise</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.5);
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'accent-orange': '#f97316',
+                        'havana-blue': '#3A6D88',
+                        'havana-dark': '#1F3745',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-havana-blue shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+
+            <!-- LOGO -->
+            <a href="#" class="flex items-center text-3xl font-extrabold text-white">
+                <i class="fa-solid fa-paw text-accent-orange text-4xl mr-2"></i>
+                <span>Paw Paradise</span>
+            </a>
+
+            <!-- NAVIGATION -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="./index.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">Home</a>
+                <a href="./adopt.html" class="text-white hover:text-accent-orange transition duration-150 font-medium border-b-2 border-accent-orange pb-1">Adopt A Pet</a>
+                <a href="./about.html" class="text-white hover:text-accent-orange transition duration-150 font-medium">About Us</a>
+                
+                <button
+                    class="bg-accent-orange text-havana-dark font-bold py-2 px-5 rounded-full hover:bg-yellow-400 transition duration-300 shadow-md">
+                    My Account
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- ------------------ FORM VIEW ------------------ -->
+        <div id="application-form-view">
+
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-extrabold text-havana-blue mt-4">Pet Adoption Application</h1>
+
+                
+
+                <p class="text-gray-600 mt-2 text-lg">Please fill the form below 🌿</p>
+            </div>
+
+            <!-- FORM -->
+            <div class="bg-white rounded-xl shadow-xl p-6 sm:p-10 border-t-8 border-accent-orange max-w-3xl mx-auto">
+                <form id="adoption-form" onsubmit="handleAdoptionSubmit(event)" class="space-y-10">
+
+                    <!-- CONTACT DETAILS -->
+                    <div class="border-b pb-6">
+                        <h2 class="text-2xl font-bold text-havana-dark mb-4">1. Contact Details</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block font-medium">Full Name</label>
+                                <input type="text" name="name" required class="form-input w-full p-3 border rounded-lg">
+                            </div>
+
+                            <div>
+                                <label class="block font-medium">Email</label>
+                                <input type="email" name="email" required class="form-input w-full p-3 border rounded-lg">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block font-medium">Phone</label>
+                                <input type="tel" name="phone" required class="form-input w-full p-3 border rounded-lg">
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block font-medium">Address</label>
+                                <textarea name="address" rows="3" class="form-textarea w-full p-3 border rounded-lg"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIVING SITUATION -->
+                    <div class="border-b pb-6">
+                        <h2 class="text-2xl font-bold text-havana-dark mb-4">2. Living Situation</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block font-medium">Residence Type</label>
+                                <select name="residenceType" class="form-select w-full p-3 border rounded-lg">
+                                    <option value="">Select..</option>
+                                    <option value="House">House</option>
+                                    <option value="Apartment">Apartment</option>
+                                    <option value="Townhouse">Townhouse</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block font-medium">Own or Rent?</label>
+                                <select name="ownership" class="form-select w-full p-3 border rounded-lg">
+                                    <option value="">Select..</option>
+                                    <option value="Own">Own</option>
+                                    <option value="Rent">Rent</option>
+                                </select>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block font-medium mb-2">Fenced Yard?</label>
+                                <label><input type="radio" name="fencedYard" value="Yes"> Yes</label>
+                                <label class="ml-4"><input type="radio" name="fencedYard" value="No"> No</label>
+                                <label class="ml-4"><input type="radio" name="fencedYard" value="N/A"> Not Applicable</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PET CARE PLAN -->
+                    <div class="border-b pb-6">
+                        <h2 class="text-2xl font-bold text-havana-dark mb-4">3. Pet Care Plan</h2>
+
+                        <textarea name="petCarePlan" rows="4" class="form-textarea w-full p-3 border rounded-lg"
+                            placeholder="Explain how you will care for the pet..."></textarea>
+                    </div>
+
+                    <!-- AGREEMENT -->
+                    <div>
+                        <label><input type="checkbox" required> I agree that the information provided is correct</label>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-havana-blue text-white font-bold py-4 rounded-xl hover:bg-havana-dark">
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ------------------ ADMIN VIEW ------------------ -->
+        <div id="admin-dashboard-view" class="hidden max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-extrabold text-havana-dark mt-4">Admin Dashboard</h1>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-xl p-6 sm:p-10 border-t-8 border-havana-blue">
+                <div id="loading-indicator" class="text-center py-8 text-havana-blue font-semibold">
+                    Loading applications...
+                </div>
+
+                <table class="min-w-full divide-y divide-gray-300 rounded-lg hidden" id="applications-table">
+                    <thead class="bg-havana-blue text-white">
+                        <tr>
+                            <th class="px-6 py-3 text-left">Name</th>
+                            <th class="px-6 py-3 text-left">Email</th>
+                            <th class="px-6 py-3 text-left">Residence</th>
+                            <th class="px-6 py-3 text-left">Submitted</th>
+                            <th class="px-6 py-3 text-left">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applications-list"></tbody>
+                </table>
+
+                <p id="no-applications-message" class="text-center py-8 text-gray-500 hidden">
+                    No applications yet
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- MOTIVATION POINTS -->
+                <div class="max-w-2xl mx-auto mt-4 mb-8 bg-orange-50 border-l-4 border-accent-orange p-4 rounded-lg">
+                    <h3 class="font-bold text-havana-dark mb-3 text-lg">✨ Why Adopt from Paw Paradise?</h3>
+                    <ul class="text-gray-700 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-heart text-accent-orange mt-1 mr-3"></i>Give a homeless pet a warm, loving home.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-paw text-accent-orange mt-1 mr-3"></i>Build a lifetime bond of love and companionship.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-hand-holding-heart text-accent-orange mt-1 mr-3"></i>Help reduce overcrowding in shelters.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-shield-dog text-accent-orange mt-1 mr-3"></i>Your adoption decision saves lives.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-seedling text-accent-orange mt-1 mr-3"></i>Become a hero for an animal in need.</li>
+                    </ul>
+                </div>
+    <!-- FOOTER -->
+    <footer class="bg-havana-blue text-white py-16 mt-12 border-t border-havana-dark">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center md:text-left">
+                
+                <div>
+                    
+                    <a href="#" class="flex items-center justify-center md:justify-start text-2xl font-extrabold text-white mb-4">
+                        <i class="fa-solid fa-paw h-7 w-7 mr-2 text-accent-orange"></i>
+                        <span>Paw Paradise</span>
+                    </a>
+                    <p class="text-havana-light text-sm max-w-xs mx-auto md:mx-0">
+                        Dedicated to finding loving, permanent homes for every animal in our care. Give a second chance at happiness.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold mb-5 text-accent-orange">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="./index.html" class="text-havana-light hover:text-white transition duration-200">Home</a></li>
+                        <li><a href="./adopt.html" class="text-havana-light hover:text-white transition duration-200">Adopt A Pet</a></li>
+                        <li><a href="./about.html" class="text-havana-light hover:text-white transition duration-200">About Us</a></li>
+                        <li><a href="./login.html" class="text-havana-light hover:text-white transition duration-200">Register</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- MODAL -->
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-xl max-w-lg w-11/12">
+            <h3 id="modal-title" class="text-2xl font-bold mb-4"></h3>
+            <p id="modal-message" class="text-gray-600 mb-6 whitespace-pre-wrap"></p>
+
+            <div class="flex justify-end">
+                <button onclick="hideModal()" class="bg-accent-orange text-white px-6 py-2 rounded-lg">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backend API Integration -->
+    <script src="../backend/api-integration.js"></script>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function handleAdoptionSubmit(event) {
+           event.preventDefault();
+           const form = event.target;
+           const app = {
+                name: form.name.value,
+                email: form.email.value,
+                phone: form.phone.value,
+                address: form.address.value,
+                residenceType: form.residenceType.value,
+                ownership: form.ownership.value,
+                petCarePlan: form.petCarePlan.value,
+                submittedAt: new Date().toLocaleString()
+            };
+
+             let applications = JSON.parse(localStorage.getItem("applications")) || [];
+            applications.push(app);
+            localStorage.setItem("applications", JSON.stringify(applications));
+
+            alert("Application submitted successfully!");
+            form.reset();
+        }
+
+        function loadApplications() {
+            let apps = JSON.parse(localStorage.getItem("applications")) || [];
+
+            const table = document.getElementById("applications-table");
+            const list = document.getElementById("applications-list");
+            const msg = document.getElementById("no-applications-message");
+            const loading = document.getElementById("loading-indicator");
+
+            loading.classList.add("hidden");
+
+            if (apps.length === 0) {
+                msg.classList.remove("hidden");
+                table.classList.add("hidden");
+                return;
+            }
+
+            msg.classList.add("hidden");
+            table.classList.remove("hidden");
+            list.innerHTML = "";
+
+            apps.forEach(app => {
+                list.innerHTML += `
+                <tr>
+                    <td class="px-6 py-4">${app.name}</td>
+                    <td class="px-6 py-4">${app.email}</td>
+                    <td class="px-6 py-4">${app.residenceType}</td>
+                    <td class="px-6 py-4">${app.submittedAt}</td>
+                    <td class="px-6 py-4">
+                        <button onclick='viewDetails(${JSON.stringify(app)})'
+                        class="text-accent-orange font-semibold hover:underline">View</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function viewDetails(app) {
+            showModal(
+                "Application Details",
+                `Name: ${app.name}\nEmail: ${app.email}\nPhone: ${app.phone}\nAddress: ${app.address}\n\nResidence: ${app.residenceType}\nOwnership: ${app.ownership}\nFenced Yard: ${app.fencedYard}\n\nPet Care Plan:\n${app.petCarePlan}\n\nSubmitted At: ${app.submittedAt}`
+            );
+        }
+
+        function showModal(title, message) {
+            document.getElementById("modal-title").innerText = title;
+            document.getElementById("modal-message").innerText = message;
+            document.getElementById("custom-modal").classList.remove("hidden");
+        }
+
+        function hideModal() {
+            document.getElementById("custom-modal").classList.add("hidden");
+        }
+
+        function showAdminDashboard() {
+            document.getElementById("application-form-view").classList.add("hidden");
+            document.getElementById("admin-dashboard-view").classList.remove("hidden");
+            loadApplications();
+        }
+
+        function showForm() {
+            document.getElementById("admin-dashboard-view").classList.add("hidden");
+            document.getElementById("application-form-view").classList.remove("hidden");
+        }
+    </script>
+
+</body>
+</html>
